@@ -26,56 +26,62 @@ export const PROCESS = [
   {
     step: "01",
     title: "Discovery call",
-    duration: "1–3 days",
+    duration: "Day 1",
     description:
-      "We look at how you work today: what you sell, who uses the system, which reports you need and what is slowing you down. You get a written scope, timeline and quote before anything is built.",
+      "We look at how you work today: what you sell, who uses the system, which reports you need and what is slowing you down. You get a written scope, delivery date and quote before anything is built.",
   },
   {
     step: "02",
     title: "Design",
-    duration: "1–2 weeks",
+    duration: "Days 2–3",
     description:
-      "Screens are designed and shared as a clickable preview. Your staff can try the flow on a real phone or counter screen and we adjust until it feels obvious.",
+      "Screens are designed and shared as a clickable preview within a couple of days. Your staff can try the flow on a real phone or counter screen and we adjust until it feels obvious.",
   },
   {
     step: "03",
     title: "Build and test",
-    duration: "2–8 weeks",
+    duration: "Days 4–10",
     description:
-      "We build in short cycles and share a working version every week. Your real menu, products or records are loaded in and tested before launch, not after.",
+      "We build in short cycles and share working progress every couple of days. Your real menu, products or records are loaded in and tested before launch, not after.",
   },
   {
     step: "04",
     title: "Launch and support",
-    duration: "Ongoing",
+    duration: "Live in 1–2 weeks",
     description:
-      "We set up hosting, devices and printers, train your team, and stay available for fixes and changes. Software that runs a business needs someone who picks up the phone.",
+      "Your system goes live within two weeks of starting. We set up hosting, devices and printers, train your team, and stay available for fixes and changes.",
   },
 ];
 
 export const INDUSTRIES = [
   {
     name: "Restaurants and cafés",
+    icon: "restaurant",
     builds: "Billing with KOT printing, table and takeaway orders, QR menus, daily sales and item-wise reports.",
   },
   {
     name: "Retail and supermarkets",
+    icon: "retail",
     builds: "Barcode billing, stock tracking by batch and expiry, purchase entries, supplier dues and multi-counter setups.",
   },
   {
     name: "Clinics and pharmacies",
+    icon: "clinic",
     builds: "Appointment booking, patient records, prescription billing, medicine stock with expiry alerts.",
   },
   {
     name: "Schools and coaching centres",
+    icon: "school",
     builds: "Admissions, fee collection and receipts, attendance, timetables and parent communication.",
   },
   {
     name: "Salons and studios",
+    icon: "salon",
     builds: "Bookings, staff schedules, service billing, memberships and customer history.",
   },
   {
     name: "Service businesses",
+    icon: "service",
     builds: "Lead and customer tracking, quotations, job cards, invoicing and simple dashboards for the owner.",
   },
 ];
@@ -95,7 +101,7 @@ export const HOME_FAQS = [
   },
   {
     q: "How long does a project take?",
-    a: "A business website usually takes 2–4 weeks. A custom POS or management system typically takes 4–10 weeks depending on modules, devices and data migration. You get a timeline with the quote.",
+    a: "Every project, whether a website, a custom POS or management software, is delivered in 1–2 weeks from the day the scope is agreed. Simple websites and QR menus are often ready within a week. You get the exact delivery date with the quote.",
   },
   {
     q: "Do you work with clients outside Chennai?",

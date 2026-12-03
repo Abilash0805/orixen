@@ -153,6 +153,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <div
+          data-scroll-progress
+          aria-hidden="true"
+          className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-accent"
+        />
         <Header />
         <main id="main">{children}</main>
         <Footer />

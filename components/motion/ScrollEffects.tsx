@@ -6,6 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+// mobile address bar show/hide resizes the viewport; recalculating on every one causes jank
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * Page-wide scroll motion, opt-in through data attributes in server-rendered markup:
@@ -21,19 +23,45 @@ export default function ScrollEffects() {
     () => {
       const mm = gsap.matchMedia();
 
+      // reading progress bar
+      gsap.fromTo(
+        "[data-scroll-progress]",
+        { scaleX: 0 },
+        { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } },
+      );
+
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         // Only hide what is still below the fold, so nothing on screen flickers.
         const pending = gsap.utils
           .toArray<HTMLElement>("[data-reveal]")
           .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
-        gsap.set(pending, { autoAlpha: 0, y: 28 });
+        // opacity only (no visibility:hidden), so nothing is ever left unclickable
+        gsap.set(pending, { opacity: 0, y: 28 });
         ScrollTrigger.batch(pending, {
           start: "top 88%",
           once: true,
+          // also fires when a jump (anchor link) lands below the element
+          onLeave: (batch) => gsap.set(batch, { opacity: 1, y: 0, overwrite: true }),
           onEnter: (batch) =>
-            gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true }),
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true }),
         });
 
+        // process timeline: each step's line draws in as it scrolls into view, dot rides along
+        gsap.utils.toArray<HTMLElement>("[data-draw]").forEach((line) => {
+          const step = line.parentElement!;
+          const dot = step.querySelector<HTMLElement>("[data-draw-dot]");
+          const st = { trigger: step, start: "top 88%", end: "top 55%", scrub: 0.5 };
+          gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: st });
+          if (dot)
+            gsap.fromTo(
+              dot,
+              { x: 0 },
+              { x: () => step.offsetWidth - dot.offsetWidth, ease: "none", scrollTrigger: { ...st, invalidateOnRefresh: true } },
+            );
+        });
+      });
+
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
           gsap.fromTo(
             el,

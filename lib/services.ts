@@ -71,7 +71,7 @@ export const SERVICES: Service[] = [
       { title: "Professionals", text: "Portfolio and personal sites for doctors, consultants, architects, photographers and creators." },
     ],
     stack: ["Next.js", "React", "Tailwind CSS", "Headless CMS", "Vercel / cloud hosting", "Google Search Console", "Google Analytics"],
-    timeline: "Most business websites go live in 2–4 weeks.",
+    timeline: "Business websites go live in 1–2 weeks, often within a week.",
     faqs: [
       {
         q: "How much does a business website cost?",
@@ -144,7 +144,7 @@ export const SERVICES: Service[] = [
       { title: "Multi-branch businesses", text: "Central menu and price control with branch-level stock, staff and reporting." },
     ],
     stack: ["Web app installable on Windows and Android", "Offline-first sync", "PostgreSQL", "Thermal printer (ESC/POS) support", "Barcode scanners and cash drawers", "Cloud backups"],
-    timeline: "A focused single-outlet POS usually takes 4–6 weeks. Multi-outlet systems with inventory take longer and are scoped together with you.",
+    timeline: "Your POS is delivered in 1–2 weeks, with printers and devices set up and your staff trained.",
     faqs: [
       {
         q: "Why build a custom POS instead of buying one?",
@@ -222,7 +222,7 @@ export const SERVICES: Service[] = [
       { title: "Distribution and manufacturing", text: "Raw material to finished goods, production batches, dispatch, dealers and outstanding payments." },
     ],
     stack: ["Next.js and React", "Node.js APIs", "PostgreSQL", "Role-based authentication", "Cloud hosting with daily backups", "Excel and PDF exports"],
-    timeline: "A first version with the core modules is usually ready in 6–10 weeks. More modules can be added in phases after launch.",
+    timeline: "Delivered in 1–2 weeks with your existing data loaded in. New modules can be added any time after launch.",
     faqs: [
       {
         q: "What kind of management software can you build?",

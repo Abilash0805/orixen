@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type IconProps = { className?: string };
 
 const base = {
@@ -45,3 +47,51 @@ export const Phone = ({ className = "h-4 w-4" }: IconProps) => (
     <path d="M5 4h3.2l1.6 4-2 1.3a11 11 0 0 0 4.9 4.9l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" />
   </svg>
 );
+
+export const IndustryIcon = ({ name, className = "h-6 w-6" }: { name: string } & IconProps) => {
+  const paths: Record<string, ReactNode> = {
+    restaurant: (
+      <>
+        <path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" />
+        <path d="M17 21V3c-2 1.5-3 4-3 7v3h3" />
+      </>
+    ),
+    retail: (
+      <>
+        <path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" />
+        <circle cx="9.5" cy="19.5" r="1.2" />
+        <circle cx="17" cy="19.5" r="1.2" />
+      </>
+    ),
+    clinic: (
+      <>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+        <path d="M12 8v8M8 12h8" />
+      </>
+    ),
+    school: (
+      <>
+        <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
+        <path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5" />
+      </>
+    ),
+    salon: (
+      <>
+        <circle cx="6.5" cy="6.5" r="2.5" />
+        <circle cx="6.5" cy="17.5" r="2.5" />
+        <path d="M8.6 8 20 18M8.6 16 20 6" />
+      </>
+    ),
+    service: (
+      <>
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18" />
+      </>
+    ),
+  };
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      {paths[name] ?? paths.service}
+    </svg>
+  );
+};

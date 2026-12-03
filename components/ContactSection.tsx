@@ -12,7 +12,7 @@ export default function ContactSection({
   return (
     <section id="contact" className="border-t border-line py-20 md:py-28">
       <div className="container-site grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5" data-reveal>
+        <div className="lg:col-span-5">
           <p className="eyebrow">Contact</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tightest md:text-[2.75rem] md:leading-[1.08]">
             {heading}
@@ -59,7 +59,7 @@ export default function ContactSection({
           </ul>
         </div>
 
-        <div className="lg:col-span-7" data-reveal>
+        <div className="lg:col-span-7">
           <ContactForm defaultService={defaultService} />
         </div>
       </div>

@@ -185,7 +185,7 @@ export default function StorySection() {
     >
       {/* depth: glow and perspective floor */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-[55%] h-[42rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[140px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(50%_45%_at_68%_55%,rgba(31,94,255,0.22),transparent_70%)]" />
         <div className="absolute inset-x-0 bottom-0 h-[55%] [perspective:600px]">
           <div
             data-floor
@@ -225,7 +225,7 @@ export default function StorySection() {
                   {s.link} <ArrowRight />
                 </Link>
                 {/* phones and small tablets get the screen inline instead of the 3D stage */}
-                <div className="mt-8 md:hidden">
+                <div data-reveal className="mt-8 md:hidden">
                   {s.panel === "web" && <BrowserMockup />}
                   {s.panel === "menu" && <MenuMockup />}
                   {s.panel === "pos" && <PosMockup />}

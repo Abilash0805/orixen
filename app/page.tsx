@@ -5,6 +5,8 @@ import JsonLd from "@/components/JsonLd";
 import ContactSection from "@/components/ContactSection";
 import HeroShowcase from "@/components/HeroShowcase";
 import StorySection from "@/components/StorySection";
+import RotatingWord from "@/components/RotatingWord";
+import { IndustryIcon } from "@/components/Icons";
 import { ArrowRight, Check, WhatsApp } from "@/components/Icons";
 import {
   BrowserMockup,
@@ -17,9 +19,29 @@ import { CONTACT, HOME_FAQS, INDUSTRIES, PROCESS, SITE } from "@/lib/site";
 
 const COMMITMENTS = [
   { title: "Fixed quote up front", text: "Scope, timeline and price agreed in writing before work starts." },
-  { title: "Weekly previews", text: "See working screens every week instead of waiting for a big reveal." },
+  { title: "Delivered in 1–2 weeks", text: "Working previews every couple of days and a live system within two weeks." },
   { title: "Built in-house", text: "The people you talk to are the people who design and write the code." },
   { title: "Support after launch", text: "Fixes, changes and help for your staff once the system is live." },
+];
+
+const FLOATERS = [
+  { text: "UPI received · ₹1,280", dot: "bg-emerald-500", pos: "-left-16 top-[22%]", delay: "0s" },
+  { text: "New enquiry from website", dot: "bg-accent", pos: "-right-20 top-[12%]", delay: "-2s" },
+  { text: "Low stock · Sugar 1kg", dot: "bg-amber-500", pos: "-left-10 bottom-[18%]", delay: "-4s" },
+  { text: "Daily report sent", dot: "bg-emerald-500", pos: "-right-14 bottom-[26%]", delay: "-1s" },
+];
+
+const TICKER = [
+  { label: "Restaurants", icon: "restaurant" },
+  { label: "Cafés and bakeries", icon: "restaurant" },
+  { label: "Supermarkets", icon: "retail" },
+  { label: "Retail stores", icon: "retail" },
+  { label: "Clinics", icon: "clinic" },
+  { label: "Pharmacies", icon: "clinic" },
+  { label: "Schools", icon: "school" },
+  { label: "Coaching centres", icon: "school" },
+  { label: "Salons and spas", icon: "salon" },
+  { label: "Service businesses", icon: "service" },
 ];
 
 const COMPARISON: { label: string; custom: string; boxed: string }[] = [
@@ -27,7 +49,7 @@ const COMPARISON: { label: string; custom: string; boxed: string }[] = [
   { label: "Ongoing fees", custom: "Hosting and optional support", boxed: "Monthly fee per user or terminal" },
   { label: "Reports", custom: "The exact reports you need", boxed: "Fixed set of standard reports" },
   { label: "Integrations", custom: "Connected to your other tools", boxed: "Limited to what the vendor offers" },
-  { label: "Time to start", custom: "Weeks", boxed: "Same day" },
+  { label: "Time to start", custom: "1–2 weeks", boxed: "Same day" },
   { label: "Upfront cost", custom: "Higher", boxed: "Lower" },
 ];
 
@@ -93,7 +115,10 @@ export default function Home() {
             <span className="hidden sm:inline">Website design · Custom POS · Management software · {SITE.city}</span>
           </p>
           <h1 className="mx-auto mt-7 max-w-5xl text-[2.7rem] font-semibold leading-[1.02] tracking-tightest sm:text-6xl lg:text-[5.4rem]">
-            <span className="rise block [--d:80ms]">Software that runs your business.</span>
+            <span className="rise block [--d:80ms]">Software that runs</span>
+            <span className="rise block [--d:130ms]">
+              your <RotatingWord words={["business.", "restaurant.", "shop.", "clinic.", "school.", "salon.", "pharmacy."]} />
+            </span>
             <span className="rise block text-accent [--d:180ms]">Websites that grow it.</span>
           </h1>
           <p className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl [--d:280ms]">
@@ -109,7 +134,7 @@ export default function Home() {
             </a>
           </div>
           <ul className="rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted [--d:460ms]">
-            {["Fixed quote before we start", "Working previews every week", "Support after launch"].map((t) => (
+            {["Delivered in 1–2 weeks", "Fixed quote before we start", "Support after launch"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-accent" /> {t}
               </li>
@@ -117,10 +142,41 @@ export default function Home() {
           </ul>
 
           <div className="rise mx-auto mt-14 max-w-6xl text-left [--d:560ms] md:mt-16">
-            <div data-tilt>
+            <div data-tilt className="relative">
               <HeroShowcase />
+              {/* floating activity, desktop only; CSS transform animation stays on the compositor */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
+                {FLOATERS.map((c) => (
+                  <span
+                    key={c.text}
+                    className={`floater absolute ${c.pos} flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-3.5 py-2 text-[0.8rem] font-medium text-ink shadow-[0_12px_30px_-12px_rgba(17,19,24,0.35)]`}
+                    style={{ animationDelay: c.delay }}
+                  >
+                    <span className={`h-2 w-2 rounded-full ${c.dot}`} />
+                    {c.text}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* industries ticker */}
+      <section aria-label="Industries we build for" className="overflow-hidden border-y border-line bg-white py-5">
+        <div className="marquee flex w-max">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center gap-12 pr-12">
+              {TICKER.map((t) => (
+                <li key={t.label} className="flex items-center gap-3 whitespace-nowrap text-[1.05rem] font-medium text-ink-soft">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-wash text-accent-ink">
+                    <IndustryIcon name={t.icon} className="h-[1.1rem] w-[1.1rem]" />
+                  </span>
+                  {t.label}
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </section>
 
@@ -151,7 +207,7 @@ export default function Home() {
                     <p className="mt-4 leading-relaxed text-muted">{s.intro}</p>
                     <ul className="mt-6 space-y-2.5">
                       {s.features.slice(0, 4).map((f) => (
-                        <li key={f.title} className="flex gap-3">
+                        <li key={f.title} data-reveal className="flex gap-3">
                           <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
                           <span>{f.title}</span>
                         </li>
@@ -189,8 +245,11 @@ export default function Home() {
           />
           <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((ind) => (
-              <li key={ind.name} data-reveal className="bg-white p-7 transition-colors duration-200 hover:bg-paper">
-                <h3 className="text-lg font-semibold tracking-tight">{ind.name}</h3>
+              <li key={ind.name} data-reveal className="group bg-white p-7 transition-colors duration-200 hover:bg-paper">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-wash text-accent-ink transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                  <IndustryIcon name={ind.icon} />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold tracking-tight">{ind.name}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{ind.builds}</p>
               </li>
             ))}
@@ -253,14 +312,16 @@ export default function Home() {
             id="process-title"
             eyebrow="Process"
             title="How a project runs"
-            text="The same four steps whether it is a five-page website or a POS for several outlets. You always know what is happening and what comes next."
+            text="Four steps, two weeks at most, whether it is a five-page website or a POS for several outlets. You always know what is happening and what comes next."
           />
           <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {PROCESS.map((p) => (
-              <li key={p.step} data-reveal className="border-t-2 border-ink pt-6">
+              <li key={p.step} data-reveal className="relative border-t-2 border-line pt-6">
+                <span data-draw aria-hidden="true" className="absolute -top-0.5 left-0 h-0.5 w-full origin-left bg-accent" />
+                <span data-draw-dot aria-hidden="true" className="absolute -top-[7px] left-0 h-3 w-3 rounded-full border-2 border-white bg-accent shadow" />
                 <div className="flex items-baseline justify-between">
                   <span className="font-mono text-sm text-muted">{p.step}</span>
-                  <span className="text-sm text-muted">{p.duration}</span>
+                  <span className="rounded-full bg-accent-wash px-2.5 py-0.5 text-sm font-medium text-accent-ink">{p.duration}</span>
                 </div>
                 <h3 className="mt-4 text-xl font-semibold tracking-tight">{p.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted">{p.description}</p>

@@ -339,7 +339,7 @@ export default function HeroShowcase() {
         id="showcase-panel"
         role="tabpanel"
         aria-labelledby={`tab-${tab}`}
-        className="relative mt-6 rounded-[1.75rem] border border-line bg-white/60 p-2.5 shadow-[0_1px_0_rgba(17,19,24,0.04)] backdrop-blur sm:p-4"
+        className="relative mt-6 rounded-[1.75rem] border border-line bg-white/70 p-2.5 shadow-[0_1px_0_rgba(17,19,24,0.04)] sm:p-4"
       >
         {tab === "pos" && (
           <span className="absolute -top-3 left-6 z-10 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-white shadow-md">
@@ -353,9 +353,9 @@ export default function HeroShowcase() {
         <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={tab}
-          initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={reduce ? undefined : { opacity: 0, y: -10, filter: "blur(4px)", transition: { duration: 0.16 } }}
+          initial={reduce ? false : { opacity: 0, y: 14, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduce ? undefined : { opacity: 0, y: -10, transition: { duration: 0.16 } }}
           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           className="md:min-h-[27rem]"
         >
