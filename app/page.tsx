@@ -6,6 +6,7 @@ import ContactSection from "@/components/ContactSection";
 import HeroShowcase from "@/components/HeroShowcase";
 import StorySection from "@/components/StorySection";
 import RotatingWord from "@/components/RotatingWord";
+import Hero3D from "@/components/hero3d/Hero3D";
 import { IndustryIcon } from "@/components/Icons";
 import { ArrowRight, Check, WhatsApp } from "@/components/Icons";
 import {
@@ -109,23 +110,25 @@ export default function Home() {
       {/* Hero */}
       <section className="hero-bg relative overflow-hidden">
         <div className="container-site relative pb-20 pt-14 text-center md:pb-28 md:pt-20">
+          <div className="lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-6 lg:text-left">
+          <div>
           <p className="rise eyebrow inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 normal-case tracking-normal text-ink-soft [--d:0ms]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span className="sm:hidden">Websites · POS · Business software</span>
             <span className="hidden sm:inline">Website design · Custom POS · Management software · {SITE.city}</span>
           </p>
-          <h1 className="mx-auto mt-7 max-w-5xl text-[2.7rem] font-semibold leading-[1.02] tracking-tightest sm:text-6xl lg:text-[5.4rem]">
+          <h1 className="mx-auto mt-7 max-w-5xl text-[2.7rem] font-semibold leading-[1.02] tracking-tightest sm:text-6xl lg:mx-0 lg:text-[3.6rem] xl:text-[4.25rem]">
             <span className="rise block [--d:80ms]">Software that runs</span>
             <span className="rise block [--d:130ms]">
               your <RotatingWord words={["business.", "restaurant.", "shop.", "clinic.", "school.", "salon.", "pharmacy."]} />
             </span>
             <span className="rise block text-accent [--d:180ms]">Websites that grow it.</span>
           </h1>
-          <p className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl [--d:280ms]">
+          <p className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl lg:mx-0 lg:max-w-xl [--d:280ms]">
             {SITE.name} designs websites and builds custom POS billing and management software for
             restaurants, shops, clinics and schools. Built around how you actually work.
           </p>
-          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row [--d:380ms]">
+          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start [--d:380ms]">
             <Link href="#contact" className="btn-primary px-6 py-3.5">
               Discuss your project <ArrowRight />
             </Link>
@@ -133,13 +136,16 @@ export default function Home() {
               <WhatsApp className="h-4 w-4 text-[#128C4B]" /> Chat on WhatsApp
             </a>
           </div>
-          <ul className="rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted [--d:460ms]">
+          <ul className="rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted lg:justify-start [--d:460ms]">
             {["Delivered in 1–2 weeks", "Fixed quote before we start", "Support after launch"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-accent" /> {t}
               </li>
             ))}
           </ul>
+          </div>
+          <Hero3D className="-mx-4 mt-4 h-[300px] sm:mx-0 sm:h-[420px] lg:mt-0 lg:h-[520px]" />
+          </div>
 
           <div className="rise mx-auto mt-14 max-w-6xl text-left [--d:560ms] md:mt-16">
             <div data-tilt className="relative">
