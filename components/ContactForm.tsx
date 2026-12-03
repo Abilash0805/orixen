@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type MouseEvent } from "react";
+import { useMemo, useState } from "react";
 import { CONTACT } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 import { ArrowRight, Mail, WhatsApp } from "./Icons";
@@ -11,15 +11,10 @@ const WHATSAPP_NUMBER = CONTACT.phoneE164.replace(/\D/g, "");
 
 export default function ContactForm({ defaultService = "" }: { defaultService?: string }) {
   const [f, setF] = useState<Fields>({ name: "", business: "", phone: "", service: defaultService, message: "" });
-  const [errors, setErrors] = useState<Partial<Record<"name" | "message", string>>>({});
   const [copied, setCopied] = useState(false);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
+  const set = (k: keyof Fields) => (e: { target: { value: string } }) =>
     setF((prev) => ({ ...prev, [k]: e.target.value }));
-    if (k === "name" || k === "message") setErrors((prev) => ({ ...prev, [k]: undefined }));
-  };
 
   const { subject, body } = useMemo(() => {
     const name = f.name.trim();
@@ -27,7 +22,7 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
       `Hi Orixen Digital, I'm ${name || "interested in working with you"}${f.business.trim() ? ` from ${f.business.trim()}` : ""}.`,
       f.service ? `I'm interested in: ${f.service}.` : "",
       "",
-      f.message.trim(),
+      f.message.trim() || "I'd like to discuss a project. Please get in touch.",
       "",
       f.phone.trim() ? `You can reach me at ${f.phone.trim()}.` : "",
     ];
@@ -42,17 +37,6 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${enc(body)}`;
   const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(CONTACT.email)}&su=${enc(subject)}&body=${enc(body)}`;
   const mailtoHref = `mailto:${CONTACT.email}?subject=${enc(subject)}&body=${enc(body)}`;
-
-  const validate = (e: MouseEvent) => {
-    const next: typeof errors = {};
-    if (!f.name.trim()) next.name = "Please add your name.";
-    if (!f.message.trim()) next.message = "Please describe what you need in a line or two.";
-    setErrors(next);
-    if (next.name || next.message) {
-      e.preventDefault();
-      (next.name ? nameRef : messageRef).current?.focus();
-    }
-  };
 
   const copy = async () => {
     const text = `To: ${CONTACT.email}\nSubject: ${subject}\n\n${body}`;
@@ -70,26 +54,12 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
     window.setTimeout(() => setCopied(false), 2500);
   };
 
-  const fieldCls = (bad?: string) =>
-    `field ${bad ? "border-red-600 focus:border-red-600 focus:ring-red-600/20" : ""}`;
-
   return (
     <form onSubmit={(e) => e.preventDefault()} noValidate className="rounded-2xl border border-line bg-white p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium">Your name</span>
-          <input
-            ref={nameRef}
-            value={f.name}
-            onChange={set("name")}
-            autoComplete="name"
-            aria-invalid={!!errors.name}
-            aria-describedby={errors.name ? "err-name" : undefined}
-            className={fieldCls(errors.name)}
-          />
-          {errors.name && (
-            <span id="err-name" className="mt-1.5 block text-sm text-red-700">{errors.name}</span>
-          )}
+          <input value={f.name} onChange={set("name")} autoComplete="name" className="field" />
         </label>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium">
@@ -122,29 +92,23 @@ export default function ContactForm({ defaultService = "" }: { defaultService?: 
         <label className="block sm:col-span-2">
           <span className="mb-1.5 block text-sm font-medium">Tell us about the project</span>
           <textarea
-            ref={messageRef}
             value={f.message}
             onChange={set("message")}
             rows={5}
-            aria-invalid={!!errors.message}
-            aria-describedby={errors.message ? "err-message" : undefined}
-            className={`${fieldCls(errors.message)} resize-y`}
+            className="field resize-y"
             placeholder="For example: a billing system for two restaurant outlets with KOT printing and daily reports."
           />
-          {errors.message && (
-            <span id="err-message" className="mt-1.5 block text-sm text-red-700">{errors.message}</span>
-          )}
         </label>
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={validate} className="btn bg-[#128C4B] text-white hover:bg-[#0E7A40]">
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn bg-[#128C4B] text-white hover:bg-[#0E7A40]">
           <WhatsApp className="h-4 w-4" /> Send on WhatsApp <ArrowRight />
         </a>
-        <a href={gmailHref} target="_blank" rel="noopener noreferrer" onClick={validate} className="btn-outline">
+        <a href={gmailHref} target="_blank" rel="noopener noreferrer" className="btn-outline">
           <Mail /> Send via Gmail
         </a>
-        <a href={mailtoHref} onClick={validate} className="btn-outline">
+        <a href={mailtoHref} className="btn-outline">
           Other email app
         </a>
       </div>
