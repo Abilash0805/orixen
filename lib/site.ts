@@ -20,6 +20,16 @@ export const CONTACT = {
   emailLink: "mailto:abi.abilashv0805@gmail.com",
 };
 
+/**
+ * Official profiles of the business: Google Business Profile, LinkedIn, Instagram, Facebook, Justdial,
+ * Clutch and so on. Search engines and AI assistants use these (schema.org sameAs) to confirm the business
+ * is real and to connect reviews to it. Add each URL here once the profile exists.
+ */
+export const SAME_AS: string[] = [];
+
+/** City-level location for geo meta tags (no street address is published). */
+export const GEO = { region: "IN-TN", placename: "Chennai, Tamil Nadu, India" };
+
 export const absoluteUrl = (path = "/") => `${SITE.url}${path === "/" ? "" : path}`;
 
 export const PROCESS = [
@@ -57,31 +67,37 @@ export const INDUSTRIES = [
   {
     name: "Restaurants and cafés",
     icon: "restaurant",
+    slug: "restaurant-billing-software",
     builds: "Billing with KOT printing, table and takeaway orders, QR menus, daily sales and item-wise reports.",
   },
   {
     name: "Retail and supermarkets",
     icon: "retail",
+    slug: "retail-billing-software",
     builds: "Barcode billing, stock tracking by batch and expiry, purchase entries, supplier dues and multi-counter setups.",
   },
   {
     name: "Clinics and pharmacies",
     icon: "clinic",
+    slug: "clinic-management-software",
     builds: "Appointment booking, patient records, prescription billing, medicine stock with expiry alerts.",
   },
   {
     name: "Schools and coaching centres",
     icon: "school",
+    slug: "school-management-software",
     builds: "Admissions, fee collection and receipts, attendance, timetables and parent communication.",
   },
   {
     name: "Salons and studios",
     icon: "salon",
+    slug: "salon-management-software",
     builds: "Bookings, staff schedules, service billing, memberships and customer history.",
   },
   {
     name: "Service businesses",
     icon: "service",
+    slug: "service-business-software",
     builds: "Lead and customer tracking, quotations, job cards, invoicing and simple dashboards for the owner.",
   },
 ];

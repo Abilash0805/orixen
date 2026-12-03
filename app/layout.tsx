@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import ScrollEffects from "@/components/motion/ScrollEffects";
-import { CONTACT, SITE, absoluteUrl } from "@/lib/site";
+import { CONTACT, GEO, SAME_AS, SITE, absoluteUrl } from "@/lib/site";
+import { INDUSTRY_PAGES } from "@/lib/industries";
 import { SERVICES } from "@/lib/services";
 
 const sans = Instrument_Sans({
@@ -23,7 +24,7 @@ const mono = IBM_Plex_Mono({
 });
 
 const DEFAULT_TITLE = `Website Design, Custom POS & Management Software in ${SITE.city} | ${SITE.name}`;
-const DEFAULT_DESCRIPTION = `${SITE.name} is a website design and software development studio in ${SITE.city}. We build business websites, custom POS billing software and management software (inventory, CRM, ERP) for restaurants, retail, clinics and schools.`;
+const DEFAULT_DESCRIPTION = `Website designer and custom software studio in ${SITE.city}: business websites, custom POS billing and management software (CRM, ERP), delivered in 1–2 weeks.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -37,7 +38,22 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   formatDetection: { telephone: false, email: false, address: false },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { "en-IN": "/", "x-default": "/" } },
+  category: "technology",
+  keywords: [
+    "website designer in Chennai",
+    "website design company Chennai",
+    "custom POS software",
+    "restaurant billing software",
+    "retail billing software",
+    "management software",
+    "inventory management software",
+    "CRM software",
+    "ERP software for small business",
+    "school management software",
+    "clinic management software",
+    "QR code menu",
+  ],
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -66,10 +82,16 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.png", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  // Search Console / Bing Webmaster verification: set these in Vercel's environment variables.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+  },
+  // Local "geo" signals for regional search
+  other: {
+    "geo.region": GEO.region,
+    "geo.placename": GEO.placename,
+  },
 };
 
 export const viewport: Viewport = {
@@ -89,9 +111,11 @@ const organizationLd = {
       logo: absoluteUrl("/logo.png"),
       image: absoluteUrl("/opengraph-image"),
       description: DEFAULT_DESCRIPTION,
+      slogan: "Software that runs your business. Websites that grow it.",
+      ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
       telephone: CONTACT.phoneE164,
       email: CONTACT.email,
-      founder: { "@type": "Person", name: SITE.founder },
+      founder: { "@id": `${SITE.url}/#founder`, "@type": "Person", name: SITE.founder },
       address: {
         "@type": "PostalAddress",
         addressLocality: SITE.city,
@@ -100,6 +124,7 @@ const organizationLd = {
       },
       areaServed: [
         { "@type": "City", name: SITE.city },
+        { "@type": "State", name: SITE.region },
         { "@type": "Country", name: SITE.country },
       ],
       contactPoint: {
@@ -107,6 +132,8 @@ const organizationLd = {
         telephone: CONTACT.phoneE164,
         email: CONTACT.email,
         contactType: "sales",
+        areaServed: SITE.countryCode,
+        availableLanguage: ["English"],
       },
       knowsAbout: [
         "Website design",
@@ -117,6 +144,7 @@ const organizationLd = {
         "CRM software",
         "ERP software",
         "QR code digital menus",
+        ...INDUSTRY_PAGES.map((i) => i.name),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",

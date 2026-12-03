@@ -251,12 +251,17 @@ export default function Home() {
           />
           <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((ind) => (
-              <li key={ind.name} data-reveal className="group bg-white p-7 transition-colors duration-200 hover:bg-paper">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-wash text-accent-ink transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
-                  <IndustryIcon name={ind.icon} />
-                </span>
-                <h3 className="mt-5 text-lg font-semibold tracking-tight">{ind.name}</h3>
-                <p className="mt-2.5 leading-relaxed text-muted">{ind.builds}</p>
+              <li key={ind.name} data-reveal className="bg-white">
+                <Link href={`/industries/${ind.slug}`} className="group flex h-full flex-col p-7 transition-colors duration-200 hover:bg-paper">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-wash text-accent-ink transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                    <IndustryIcon name={ind.icon} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight">{ind.name}</h3>
+                  <p className="mt-2.5 flex-1 leading-relaxed text-muted">{ind.builds}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent-ink">
+                    See {ind.name.split(" ")[0].toLowerCase()} software <ArrowRight />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

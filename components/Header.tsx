@@ -8,6 +8,7 @@ import { SERVICES } from "@/lib/services";
 const NAV = [
   { label: "Industries", href: "/#industries" },
   { label: "Process", href: "/#process" },
+  { label: "About", href: "/about" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -63,7 +64,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Link href="/#contact" className="btn-primary !py-2.5 text-[0.9rem]">
+          <Link href="/contact" className="btn-primary !py-2.5 text-[0.9rem]">
             Get a quote
           </Link>
         </div>
@@ -121,7 +122,7 @@ export default function Header() {
                 </li>
               ))}
             </ul>
-            <Link href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-8 w-full">
+            <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary mt-8 w-full">
               Get a quote
             </Link>
           </nav>

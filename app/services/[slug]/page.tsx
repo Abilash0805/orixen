@@ -8,6 +8,7 @@ import { ArrowRight, Check } from "@/components/Icons";
 import { ServiceMockup } from "@/components/mockups";
 import { SERVICES, getService, lowerName } from "@/lib/services";
 import { PROCESS, SITE, absoluteUrl } from "@/lib/site";
+import { pageMetadata, webPageLd } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -21,23 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  const path = `/services/${service.slug}`;
-  return {
-    title: { absolute: `${service.metaTitle} | ${SITE.name}` },
+  return pageMetadata({
+    path: `/services/${service.slug}`,
+    title: `${service.metaTitle} | ${SITE.name}`,
     description: service.metaDescription,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      url: path,
-      title: service.metaTitle,
-      description: service.metaDescription,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: service.metaTitle,
-      description: service.metaDescription,
-    },
-  };
+  });
 }
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
@@ -51,6 +40,12 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
+      webPageLd({
+        path: `/services/${service.slug}`,
+        name: service.metaTitle,
+        description: service.metaDescription,
+        about: { "@id": `${url}#service` },
+      }),
       {
         "@type": "Service",
         "@id": `${url}#service`,

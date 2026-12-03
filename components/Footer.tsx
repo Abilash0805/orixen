@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { INDUSTRY_PAGES } from "@/lib/industries";
 import { SERVICES } from "@/lib/services";
 import { CONTACT, SITE } from "@/lib/site";
 
@@ -7,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-night text-white/70">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <Logo inverted />
           <p className="mt-5 max-w-sm leading-relaxed">
             A software and web studio in {SITE.city}, {SITE.country}. We design websites and build
@@ -15,7 +16,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/45">Services</p>
           <ul className="mt-4 space-y-2.5">
             {SERVICES.map((s) => (
@@ -34,6 +35,19 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-3">
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/45">Industries</p>
+          <ul className="mt-4 space-y-2.5">
+            {INDUSTRY_PAGES.map((i) => (
+              <li key={i.slug}>
+                <Link href={`/industries/${i.slug}`} className="hover:text-white">
+                  {i.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/45">Contact</p>
           <ul className="mt-4 space-y-2.5">
             <li>
@@ -50,6 +64,12 @@ export default function Footer() {
               <a href={CONTACT.emailLink} className="break-all hover:text-white">
                 {CONTACT.email}
               </a>
+            </li>
+            <li>
+              <Link href="/about" className="hover:text-white">About us</Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-white">Contact page</Link>
             </li>
             <li className="pt-1 text-white/50">
               {SITE.city}, {SITE.region}, {SITE.country}
