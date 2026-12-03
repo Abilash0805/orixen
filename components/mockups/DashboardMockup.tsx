@@ -90,6 +90,7 @@ export default function DashboardMockup() {
                 {SALES.map((v, i) => (
                   <div
                     key={i}
+                    data-bar
                     className={`flex-1 rounded-t-sm ${i === 5 ? "bg-accent" : "bg-accent/25"}`}
                     style={{ height: `${v}%` }}
                   />

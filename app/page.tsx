@@ -3,12 +3,13 @@ import Link from "next/link";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import ContactSection from "@/components/ContactSection";
+import HeroShowcase from "@/components/HeroShowcase";
+import StorySection from "@/components/StorySection";
 import { ArrowRight, Check, WhatsApp } from "@/components/Icons";
 import {
   BrowserMockup,
   DashboardMockup,
   MenuMockup,
-  PosMockup,
   ReceiptMockup,
 } from "@/components/mockups";
 import { SERVICES, lowerName, type Service } from "@/lib/services";
@@ -68,7 +69,7 @@ function SectionIntro({
   id?: string;
 }) {
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-3xl" data-reveal>
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={id} className="mt-4 text-3xl font-semibold tracking-tightest md:text-[2.75rem] md:leading-[1.08]">
         {title}
@@ -84,48 +85,46 @@ export default function Home() {
       <JsonLd data={faqLd} />
 
       {/* Hero */}
-      <section className="overflow-hidden">
-        <div className="container-site grid items-center gap-14 pb-16 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-24">
-          <div className="lg:col-span-6">
-            <p className="eyebrow">Software and web studio · {SITE.city}</p>
-            <h1 className="mt-5 text-[2.6rem] font-semibold leading-[1.04] tracking-tightest sm:text-6xl lg:text-[4.1rem]">
-              Websites and custom software, built for the way your business runs.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
-              We are a <strong className="font-medium text-ink">website design</strong> and software
-              development studio. We build business websites,{" "}
-              <strong className="font-medium text-ink">custom POS billing systems</strong> and{" "}
-              <strong className="font-medium text-ink">management software</strong> for restaurants,
-              shops, clinics, schools and growing companies.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="#contact" className="btn-primary">
-                Discuss your project <ArrowRight />
-              </Link>
-              <a href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
-                <WhatsApp className="h-4 w-4 text-[#128C4B]" /> WhatsApp {CONTACT.phoneDisplay}
-              </a>
-            </div>
+      <section className="hero-bg relative overflow-hidden">
+        <div className="container-site relative pb-20 pt-14 text-center md:pb-28 md:pt-20">
+          <p className="rise eyebrow inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 normal-case tracking-normal text-ink-soft [--d:0ms]">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="sm:hidden">Websites · POS · Business software</span>
+            <span className="hidden sm:inline">Website design · Custom POS · Management software · {SITE.city}</span>
+          </p>
+          <h1 className="mx-auto mt-7 max-w-5xl text-[2.7rem] font-semibold leading-[1.02] tracking-tightest sm:text-6xl lg:text-[5.4rem]">
+            <span className="rise block [--d:80ms]">Software that runs your business.</span>
+            <span className="rise block text-accent [--d:180ms]">Websites that grow it.</span>
+          </h1>
+          <p className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl [--d:280ms]">
+            {SITE.name} designs websites and builds custom POS billing and management software for
+            restaurants, shops, clinics and schools. Built around how you actually work.
+          </p>
+          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row [--d:380ms]">
+            <Link href="#contact" className="btn-primary px-6 py-3.5">
+              Discuss your project <ArrowRight />
+            </Link>
+            <a href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-outline px-6 py-3.5">
+              <WhatsApp className="h-4 w-4 text-[#128C4B]" /> Chat on WhatsApp
+            </a>
           </div>
-          <div className="lg:col-span-6 lg:pl-4">
-            <PosMockup />
-            <p className="mt-3 text-center text-sm text-muted lg:text-left">
-              A restaurant billing screen of the kind we build: table orders, KOT, GST and UPI.
-            </p>
-          </div>
-        </div>
-
-        <div className="border-y border-line bg-white">
-          <ul className="container-site grid gap-x-10 gap-y-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-            {COMMITMENTS.map((c) => (
-              <li key={c.title}>
-                <p className="font-medium">{c.title}</p>
-                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{c.text}</p>
+          <ul className="rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted [--d:460ms]">
+            {["Fixed quote before we start", "Working previews every week", "Support after launch"].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-accent" /> {t}
               </li>
             ))}
           </ul>
+
+          <div className="rise mx-auto mt-14 max-w-6xl text-left [--d:560ms] md:mt-16">
+            <div data-tilt>
+              <HeroShowcase />
+            </div>
+          </div>
         </div>
       </section>
+
+      <StorySection />
 
       {/* Services */}
       <section id="services" aria-labelledby="services-title" className="py-20 md:py-28">
@@ -142,7 +141,7 @@ export default function Home() {
               const Visual = SHOWCASE[s.slug];
               return (
                 <article key={s.slug} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                  <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                  <div data-reveal className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
                     <p className="font-mono text-sm text-muted">0{i + 1}</p>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-[2rem] md:leading-tight">
                       <Link href={`/services/${s.slug}`} className="hover:text-accent-ink">
@@ -166,8 +165,10 @@ export default function Home() {
                     </Link>
                   </div>
                   <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-                    <div className="rounded-3xl border border-line bg-[#EFEDE7] p-3 sm:p-10">
-                      <Visual />
+                    <div data-reveal className="overflow-hidden rounded-3xl border border-line bg-[#EFEDE7] p-3 sm:p-10">
+                      <div data-parallax>
+                        <Visual />
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -188,7 +189,7 @@ export default function Home() {
           />
           <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((ind) => (
-              <li key={ind.name} className="bg-white p-7">
+              <li key={ind.name} data-reveal className="bg-white p-7 transition-colors duration-200 hover:bg-paper">
                 <h3 className="text-lg font-semibold tracking-tight">{ind.name}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{ind.builds}</p>
               </li>
@@ -209,7 +210,7 @@ export default function Home() {
             />
           </div>
           <div className="min-w-0 lg:col-span-7">
-            <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+            <div data-reveal className="overflow-x-auto rounded-2xl border border-line bg-white">
               <table className="w-full text-left text-[0.92rem] sm:text-base">
                 <thead>
                   <tr className="border-b border-line text-sm">
@@ -233,6 +234,18 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Commitments */}
+      <section aria-label="How we work with you" className="border-t border-line bg-white">
+        <ul className="container-site grid gap-x-10 gap-y-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          {COMMITMENTS.map((c) => (
+            <li key={c.title} data-reveal>
+              <p className="font-medium">{c.title}</p>
+              <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Process */}
       <section id="process" aria-labelledby="process-title" className="border-t border-line bg-white py-20 md:py-28">
         <div className="container-site">
@@ -244,7 +257,7 @@ export default function Home() {
           />
           <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {PROCESS.map((p) => (
-              <li key={p.step} className="border-t-2 border-ink pt-6">
+              <li key={p.step} data-reveal className="border-t-2 border-ink pt-6">
                 <div className="flex items-baseline justify-between">
                   <span className="font-mono text-sm text-muted">{p.step}</span>
                   <span className="text-sm text-muted">{p.duration}</span>
@@ -260,7 +273,7 @@ export default function Home() {
       {/* Support */}
       <section id="support" aria-labelledby="support-title" className="bg-night py-20 text-white md:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5" data-reveal>
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/50">Support and maintenance</p>
             <h2 id="support-title" className="mt-4 text-3xl font-semibold tracking-tightest md:text-[2.75rem] md:leading-[1.08]">
               Software your business depends on needs someone looking after it.
@@ -272,7 +285,7 @@ export default function Home() {
           </div>
           <ul className="grid gap-px self-center overflow-hidden rounded-2xl border border-night-line bg-night-line sm:grid-cols-2 lg:col-span-7">
             {SUPPORT.map((item) => (
-              <li key={item} className="flex gap-3 bg-night-raised px-6 py-5">
+              <li key={item} data-reveal className="flex gap-3 bg-night-raised px-6 py-5">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-[#8FB0FF]" />
                 <span className="text-white/85">{item}</span>
               </li>
@@ -294,7 +307,7 @@ export default function Home() {
               .
             </p>
           </div>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8" data-reveal>
             <Faq items={HOME_FAQS} />
           </div>
         </div>

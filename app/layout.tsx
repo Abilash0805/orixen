@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import SmoothScroll from "@/components/motion/SmoothScroll";
+import ScrollEffects from "@/components/motion/ScrollEffects";
 import { CONTACT, SITE, absoluteUrl } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 
@@ -154,6 +156,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SmoothScroll />
+        <ScrollEffects />
       </body>
     </html>
   );

@@ -154,7 +154,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
           <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {service.features.map((f) => (
-              <li key={f.title} className="border-t border-line pt-6">
+              <li key={f.title} data-reveal className="border-t border-line pt-6">
                 <h3 className="flex items-start gap-3 text-lg font-semibold tracking-tight">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
                   {f.title}
@@ -177,7 +177,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
           <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:col-span-8">
             {service.audience.map((a) => (
-              <li key={a.title} className="bg-white p-7">
+              <li key={a.title} data-reveal className="bg-white p-7">
                 <h3 className="text-lg font-semibold tracking-tight">{a.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{a.text}</p>
               </li>
@@ -197,7 +197,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <p className="mt-5 text-lg leading-relaxed text-muted">{service.timeline}</p>
             <ol className="mt-10 space-y-8">
               {PROCESS.map((p) => (
-                <li key={p.step} className="grid grid-cols-[3rem_1fr] gap-2">
+                <li key={p.step} data-reveal className="grid grid-cols-[3rem_1fr] gap-2">
                   <span className="font-mono text-sm leading-7 text-muted">{p.step}</span>
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight">{p.title}</h3>
@@ -235,7 +235,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               Questions about {lowerName(service.name)}
             </h2>
           </div>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8" data-reveal>
             <Faq items={service.faqs} />
           </div>
         </div>
@@ -247,7 +247,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <h2 id="related-title" className="eyebrow">Other services</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {others.map((o) => (
-              <li key={o.slug}>
+              <li key={o.slug} data-reveal>
                 <Link
                   href={`/services/${o.slug}`}
                   className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-ink/30"

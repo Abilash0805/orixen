@@ -3,7 +3,7 @@ export default function BrowserMockup() {
     <div
       role="img"
       aria-label="Example of a clinic website design with a booking button, click-to-call and service listings"
-      className="overflow-hidden rounded-2xl border border-line bg-white text-[11px] shadow-[0_30px_60px_-34px_rgba(17,19,24,0.35)]"
+      className="overflow-hidden rounded-2xl border border-line bg-white text-[11px] text-ink shadow-[0_30px_60px_-34px_rgba(17,19,24,0.35)]"
     >
       <div className="flex items-center gap-3 border-b border-line bg-paper px-3 py-2">
         <span className="flex gap-1">

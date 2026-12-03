@@ -22,7 +22,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper">
       <div className="container-site flex h-16 items-center justify-between gap-6">
         <Link href="/" aria-label="Orixen Digital, home" onClick={() => setOpen(false)}>
           <Logo />
