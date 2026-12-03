@@ -1,56 +1,18 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Orixen Digital — Designing Solutions. Creating Impact.",
-    short_name: "Orixen Digital",
-    description:
-      "World-class websites, study materials, digital menu cards, portfolios, video edits, school projects and tech support. Futuristic digital experiences engineered to impress.",
+    name: SITE.name,
+    short_name: "Orixen",
+    description: "Website design, custom POS software and management software.",
     start_url: "/",
-    display: "standalone",
-    background_color: "#030308",
-    theme_color: "#030308",
-    orientation: "portrait-primary",
-    categories: ["business", "productivity", "design", "developer"],
-    lang: "en-US",
-    dir: "ltr",
-    scope: "/",
+    display: "browser",
+    background_color: "#F7F6F2",
+    theme_color: "#F7F6F2",
     icons: [
-      {
-        src: "/icon.png",
-        sizes: "any",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/icon.png",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "maskable",
-      },
-    ],
-    shortcuts: [
-      {
-        name: "Services",
-        short_name: "Services",
-        description: "View all services offered by Orixen Digital",
-        url: "/#services",
-        icons: [{ src: "/icon.png", sizes: "any" }],
-      },
-      {
-        name: "Contact",
-        short_name: "Contact",
-        description: "Get in touch with Orixen Digital",
-        url: "/#contact",
-        icons: [{ src: "/icon.png", sizes: "any" }],
-      },
-      {
-        name: "FAQ",
-        short_name: "FAQ",
-        description: "Frequently asked questions",
-        url: "/#faq",
-        icons: [{ src: "/icon.png", sizes: "any" }],
-      },
+      { src: "/icon.png", sizes: "128x128", type: "image/png" },
+      { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   };
 }

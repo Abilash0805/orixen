@@ -1,55 +1,306 @@
-import type { Metadata } from "next";
-import SmoothScroll from "@/components/SmoothScroll";
-import Preloader from "@/components/Preloader";
-import CustomCursor from "@/components/CustomCursor";
-import ScrollProgress from "@/components/ScrollProgress";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Services from "@/components/sections/Services";
-import Showcase from "@/components/sections/Showcase";
-import Testimonials from "@/components/sections/Testimonials";
-import FAQ from "@/components/sections/FAQ";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/sections/Footer";
+import type { ComponentType } from "react";
+import Link from "next/link";
+import Faq from "@/components/Faq";
+import JsonLd from "@/components/JsonLd";
+import ContactSection from "@/components/ContactSection";
+import { ArrowRight, Check, WhatsApp } from "@/components/Icons";
+import {
+  BrowserMockup,
+  DashboardMockup,
+  MenuMockup,
+  PosMockup,
+  ReceiptMockup,
+} from "@/components/mockups";
+import { SERVICES, lowerName, type Service } from "@/lib/services";
+import { CONTACT, HOME_FAQS, INDUSTRIES, PROCESS, SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title:
-    "Orixen Digital — Web Design, Digital Menus, Study Materials & Tech Support",
-  description:
-    "Futuristic digital studio crafting blazing-fast websites, QR digital menu cards, study materials, school projects, portfolios, cinematic video edits and on-call tech support. Designing solutions. Creating impact.",
-  alternates: {
-    canonical: "https://orixendigital.vercel.app",
-  },
-  openGraph: {
-    title:
-      "Orixen Digital — Web Design, Digital Menus, Study Materials & Tech Support",
-    description:
-      "Futuristic digital studio crafting blazing-fast websites, QR digital menu cards, study materials, school projects, portfolios, cinematic video edits and on-call tech support.",
-    url: "https://orixendigital.vercel.app",
-    type: "website",
-  },
+const COMMITMENTS = [
+  { title: "Fixed quote up front", text: "Scope, timeline and price agreed in writing before work starts." },
+  { title: "Weekly previews", text: "See working screens every week instead of waiting for a big reveal." },
+  { title: "Built in-house", text: "The people you talk to are the people who design and write the code." },
+  { title: "Support after launch", text: "Fixes, changes and help for your staff once the system is live." },
+];
+
+const COMPARISON: { label: string; custom: string; boxed: string }[] = [
+  { label: "Fits how you work", custom: "Built around your process", boxed: "You adapt to the software" },
+  { label: "Ongoing fees", custom: "Hosting and optional support", boxed: "Monthly fee per user or terminal" },
+  { label: "Reports", custom: "The exact reports you need", boxed: "Fixed set of standard reports" },
+  { label: "Integrations", custom: "Connected to your other tools", boxed: "Limited to what the vendor offers" },
+  { label: "Time to start", custom: "Weeks", boxed: "Same day" },
+  { label: "Upfront cost", custom: "Higher", boxed: "Lower" },
+];
+
+const SUPPORT = [
+  "Hosting, domains and SSL renewals",
+  "Daily backups and security updates",
+  "Bug fixes with a clear response time",
+  "Small changes and new reports",
+  "New modules as your business grows",
+  "Training for new staff",
+];
+
+const SHOWCASE: Record<Service["slug"], ComponentType> = {
+  "website-design": BrowserMockup,
+  "custom-pos-software": ReceiptMockup,
+  "management-software": DashboardMockup,
+  "digital-menu-cards": MenuMockup,
 };
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: HOME_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+function SectionIntro({
+  eyebrow,
+  title,
+  text,
+  id,
+}: {
+  eyebrow: string;
+  title: string;
+  text?: string;
+  id?: string;
+}) {
+  return (
+    <div className="max-w-3xl">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 id={id} className="mt-4 text-3xl font-semibold tracking-tightest md:text-[2.75rem] md:leading-[1.08]">
+        {title}
+      </h2>
+      {text && <p className="mt-5 text-lg leading-relaxed text-muted">{text}</p>}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <SmoothScroll>
-      <Preloader />
-      <CustomCursor />
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <article>
-          <Hero />
-          <About />
-          <Services />
-          <Showcase />
-          <Testimonials />
-          <FAQ />
-          <Contact />
-        </article>
-      </main>
-      <Footer />
-    </SmoothScroll>
+    <>
+      <JsonLd data={faqLd} />
+
+      {/* Hero */}
+      <section className="overflow-hidden">
+        <div className="container-site grid items-center gap-14 pb-16 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-24">
+          <div className="lg:col-span-6">
+            <p className="eyebrow">Software and web studio · {SITE.city}</p>
+            <h1 className="mt-5 text-[2.6rem] font-semibold leading-[1.04] tracking-tightest sm:text-6xl lg:text-[4.1rem]">
+              Websites and custom software, built for the way your business runs.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
+              We are a <strong className="font-medium text-ink">website design</strong> and software
+              development studio. We build business websites,{" "}
+              <strong className="font-medium text-ink">custom POS billing systems</strong> and{" "}
+              <strong className="font-medium text-ink">management software</strong> for restaurants,
+              shops, clinics, schools and growing companies.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="#contact" className="btn-primary">
+                Discuss your project <ArrowRight />
+              </Link>
+              <a href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
+                <WhatsApp className="h-4 w-4 text-[#128C4B]" /> WhatsApp {CONTACT.phoneDisplay}
+              </a>
+            </div>
+          </div>
+          <div className="lg:col-span-6 lg:pl-4">
+            <PosMockup />
+            <p className="mt-3 text-center text-sm text-muted lg:text-left">
+              A restaurant billing screen of the kind we build: table orders, KOT, GST and UPI.
+            </p>
+          </div>
+        </div>
+
+        <div className="border-y border-line bg-white">
+          <ul className="container-site grid gap-x-10 gap-y-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+            {COMMITMENTS.map((c) => (
+              <li key={c.title}>
+                <p className="font-medium">{c.title}</p>
+                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" aria-labelledby="services-title" className="py-20 md:py-28">
+        <div className="container-site">
+          <SectionIntro
+            id="services-title"
+            eyebrow="Services"
+            title="What we build"
+            text="Four kinds of work, often for the same client: a website that brings customers in, a POS that bills them, and management software that keeps the back office in order."
+          />
+
+          <div className="mt-16 space-y-20 md:space-y-28">
+            {SERVICES.map((s, i) => {
+              const Visual = SHOWCASE[s.slug];
+              return (
+                <article key={s.slug} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                  <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                    <p className="font-mono text-sm text-muted">0{i + 1}</p>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-[2rem] md:leading-tight">
+                      <Link href={`/services/${s.slug}`} className="hover:text-accent-ink">
+                        {s.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-4 leading-relaxed text-muted">{s.intro}</p>
+                    <ul className="mt-6 space-y-2.5">
+                      {s.features.slice(0, 4).map((f) => (
+                        <li key={f.title} className="flex gap-3">
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                          <span>{f.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="mt-8 inline-flex items-center gap-2 font-medium text-accent-ink hover:gap-3 transition-all"
+                    >
+                      More about {lowerName(s.name)} <ArrowRight />
+                    </Link>
+                  </div>
+                  <div className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                    <div className="rounded-3xl border border-line bg-[#EFEDE7] p-3 sm:p-10">
+                      <Visual />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section id="industries" aria-labelledby="industries-title" className="border-t border-line bg-white py-20 md:py-28">
+        <div className="container-site">
+          <SectionIntro
+            id="industries-title"
+            eyebrow="Industries"
+            title="Software for the businesses around you"
+            text="Most of our work is for owner-run businesses that have outgrown notebooks, spreadsheets or generic apps. These are the systems we are asked for most often."
+          />
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRIES.map((ind) => (
+              <li key={ind.name} className="bg-white p-7">
+                <h3 className="text-lg font-semibold tracking-tight">{ind.name}</h3>
+                <p className="mt-2.5 leading-relaxed text-muted">{ind.builds}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Custom vs off-the-shelf */}
+      <section aria-labelledby="compare-title" className="border-t border-line py-20 md:py-28">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionIntro
+              id="compare-title"
+              eyebrow="Before you decide"
+              title="Custom software or an off-the-shelf app?"
+              text="Ready-made POS and ERP apps are the right choice for many businesses. Custom software pays off when your process is specific, you run several outlets, or the monthly fees keep adding up. If a ready-made product suits you better, we will say so."
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-7">
+            <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+              <table className="w-full text-left text-[0.92rem] sm:text-base">
+                <thead>
+                  <tr className="border-b border-line text-sm">
+                    <th scope="col" className="w-1/3 px-3 py-4 sm:px-5 font-normal text-muted"><span className="sr-only">Factor</span></th>
+                    <th scope="col" className="px-3 py-4 sm:px-5 font-semibold">Custom-built</th>
+                    <th scope="col" className="px-3 py-4 sm:px-5 font-semibold">Off-the-shelf</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON.map((row) => (
+                    <tr key={row.label} className="border-b border-line last:border-0">
+                      <th scope="row" className="px-3 py-4 sm:px-5 text-sm font-normal text-muted">{row.label}</th>
+                      <td className="px-3 py-4 sm:px-5">{row.custom}</td>
+                      <td className="px-3 py-4 sm:px-5 text-ink-soft">{row.boxed}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section id="process" aria-labelledby="process-title" className="border-t border-line bg-white py-20 md:py-28">
+        <div className="container-site">
+          <SectionIntro
+            id="process-title"
+            eyebrow="Process"
+            title="How a project runs"
+            text="The same four steps whether it is a five-page website or a POS for several outlets. You always know what is happening and what comes next."
+          />
+          <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {PROCESS.map((p) => (
+              <li key={p.step} className="border-t-2 border-ink pt-6">
+                <div className="flex items-baseline justify-between">
+                  <span className="font-mono text-sm text-muted">{p.step}</span>
+                  <span className="text-sm text-muted">{p.duration}</span>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold tracking-tight">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Support */}
+      <section id="support" aria-labelledby="support-title" className="bg-night py-20 text-white md:py-28">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/50">Support and maintenance</p>
+            <h2 id="support-title" className="mt-4 text-3xl font-semibold tracking-tightest md:text-[2.75rem] md:leading-[1.08]">
+              Software your business depends on needs someone looking after it.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/65">
+              After launch we keep your website or system running, backed up and up to date, and
+              we are a message away when something needs to change.
+            </p>
+          </div>
+          <ul className="grid gap-px self-center overflow-hidden rounded-2xl border border-night-line bg-night-line sm:grid-cols-2 lg:col-span-7">
+            {SUPPORT.map((item) => (
+              <li key={item} className="flex gap-3 bg-night-raised px-6 py-5">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-[#8FB0FF]" />
+                <span className="text-white/85">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" aria-labelledby="faq-title" className="py-20 md:py-28">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionIntro id="faq-title" eyebrow="FAQ" title="Common questions" />
+            <p className="mt-5 leading-relaxed text-muted">
+              Something else on your mind?{" "}
+              <a href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer" className="link">
+                Ask us on WhatsApp
+              </a>
+              .
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <Faq items={HOME_FAQS} />
+          </div>
+        </div>
+      </section>
+
+      <ContactSection />
+    </>
   );
 }

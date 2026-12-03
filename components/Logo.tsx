@@ -1,24 +1,15 @@
 import Image from "next/image";
 
-export default function Logo({ size = 38 }: { size?: number }) {
+export default function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-3 select-none">
-      {/* mix-blend-screen drops the logo's black background on any dark surface */}
-      <Image
-        src="/logo.png"
-        alt=""
-        width={size}
-        height={size}
-        priority
-        className="mix-blend-screen scale-125"
-      />
-      <span className="font-display leading-none">
-        <span className="block text-lg font-bold tracking-[0.18em] text-gradient-chrome">
-          ORI<span className="text-electric-400">X</span>EN
-        </span>
-        <span className="block text-[0.6rem] tracking-[0.62em] text-electric-400 mt-0.5">
-          DIGITAL
-        </span>
+    <span className="inline-flex items-center gap-2.5 select-none">
+      <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-[10px] bg-black">
+        <Image src="/logo.png" alt="" width={44} height={44} priority className="max-w-none" />
+      </span>
+      <span
+        className={`text-[1.05rem] font-semibold tracking-[-0.01em] ${inverted ? "text-white" : "text-ink"}`}
+      >
+        Orixen<span className={inverted ? "text-white/55" : "text-muted"}> Digital</span>
       </span>
     </span>
   );

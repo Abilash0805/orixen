@@ -1,52 +1,44 @@
-# Orixen Digital — Immersive 3D Website
+# Orixen Digital website
 
-> **Designing Solutions. Creating Impact.**
+Marketing site for Orixen Digital: website design, custom POS software, management software and QR digital menus.
 
-A world-class, futuristic 3D website experience for **Orixen Digital** — built with a cinematic dark aesthetic, glassmorphism, holographic UI, WebGL shaders and scroll-driven storytelling.
+Built with Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS. Every page is statically pre-rendered.
 
-## ✨ Highlights
-
-- **Immersive 3D hero** — React Three Fiber scene with a metallic torus-knot core, holographic wireframe shell, orbit rings, GPU shader particle universe, mouse-reactive camera and lighting
-- **Cinematic preloader** — animated boot sequence with progress counter
-- **Custom cursor** — glowing dot + spring-trailed magnetic ring (desktop only)
-- **Lenis smooth scrolling** synced with GSAP ScrollTrigger
-- **GSAP pinned horizontal showcase** — scroll-driven cinematic panels
-- **Magnetic buttons, 3D tilt cards, pointer-tracked glows, infinite testimonial marquee, animated FAQ accordion**
-- **Aurora backgrounds, noise texture, animated grid floors, holographic borders**
-
-## 🧱 Tech Stack
-
-| Layer | Tools |
-| --- | --- |
-| Framework | Next.js 15 (App Router) + React 19 + TypeScript |
-| Styling | Tailwind CSS, custom glass / holo / aurora utilities |
-| 3D | Three.js + React Three Fiber + Drei, custom GLSL shaders |
-| Motion | Framer Motion + GSAP (ScrollTrigger) + Lenis |
-
-## 🚀 Getting Started
+## Getting started
 
 ```bash
 npm install
-npm run dev      # development at http://localhost:3000
+npm run dev      # http://localhost:3000
 npm run build    # production build
-npm start        # serve production build
+npm start        # serve the production build
 ```
 
-## 📐 Sections
+## Where things live
 
-1. Hero — immersive 3D universe + marquee strip
-2. About — animated stat counters + 4-phase process timeline
-3. Services — six 3D-tilt capability cards
-4. Showcase — GSAP pinned horizontal "Orixen Engine" panels
-5. Testimonials — infinite glass-card marquee
-6. FAQ — animated accordion
-7. Contact — WhatsApp (+91 97890 10266) & email cards
-8. Footer — ghost wordmark + service map
+| What | File |
+| --- | --- |
+| Business details (name, domain, phone, email, city) | `lib/site.ts` |
+| Process steps, industries, home page FAQ | `lib/site.ts` |
+| Service pages: titles, descriptions, features, FAQs | `lib/services.ts` |
+| Home page | `app/page.tsx` |
+| Service page template (`/services/[slug]`) | `app/services/[slug]/page.tsx` |
+| Product mockups (POS, receipt, dashboard, website, QR menu) | `components/mockups/` |
+| Social share images (generated at build time) | `app/opengraph-image.tsx`, `lib/og.tsx` |
+| Sitemap and robots.txt | `app/sitemap.ts`, `app/robots.ts` |
 
-## ⚡ Performance & Accessibility
+To add a service page, add an entry to `SERVICES` in `lib/services.ts`. It gets its own URL, metadata, structured data, sitemap entry and share image automatically.
 
-- 3D scene is lazy-loaded client-side (`next/dynamic`, no SSR cost)
-- Adaptive DPR rendering keeps frame rates high on weaker GPUs
-- `prefers-reduced-motion` respected globally
-- Semantic landmarks, ARIA labels, keyboard-accessible accordion/tabs
-- Static prerender — first load JS ~210 kB
+## Environment variables (optional)
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical domain, e.g. `https://orixendigital.com`. Defaults to `https://orixendigital.vercel.app`. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification token. |
+
+## SEO checklist outside the code
+
+- Connect a custom domain and set `NEXT_PUBLIC_SITE_URL`.
+- Verify the site in Google Search Console and submit `/sitemap.xml`.
+- Create and verify a Google Business Profile with the same name, phone and city as `lib/site.ts`.
+- Ask happy clients for Google reviews.
+- Add real project case studies as they are completed.
