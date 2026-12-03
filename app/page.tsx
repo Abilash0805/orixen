@@ -26,10 +26,11 @@ const COMMITMENTS = [
 ];
 
 const FLOATERS = [
-  { text: "UPI received · ₹1,280", dot: "bg-emerald-500", pos: "-left-16 top-[22%]", delay: "0s" },
-  { text: "New enquiry from website", dot: "bg-accent", pos: "-right-20 top-[12%]", delay: "-2s" },
-  { text: "Low stock · Sugar 1kg", dot: "bg-amber-500", pos: "-left-10 bottom-[18%]", delay: "-4s" },
-  { text: "Daily report sent", dot: "bg-emerald-500", pos: "-right-14 bottom-[26%]", delay: "-1s" },
+  // `pos` places each chip on phones and tablets (two of them), then outside the demo on wide screens
+  { text: "UPI received · ₹1,280", dot: "bg-emerald-500", pos: "-bottom-5 right-2 xl:bottom-auto xl:-left-16 xl:right-auto xl:top-[22%]", delay: "0s" },
+  { text: "New enquiry from website", dot: "bg-accent", pos: "-top-5 right-2 xl:-right-20 xl:top-[12%]", delay: "-2s" },
+  { text: "Low stock · Sugar 1kg", dot: "bg-amber-500", pos: "hidden xl:flex xl:-left-10 xl:bottom-[18%]", delay: "-4s" },
+  { text: "Daily report sent", dot: "bg-emerald-500", pos: "hidden xl:flex xl:-right-14 xl:bottom-[26%]", delay: "-1s" },
 ];
 
 const TICKER = [
@@ -110,25 +111,25 @@ export default function Home() {
       {/* Hero */}
       <section className="hero-bg relative overflow-hidden">
         <div className="container-site relative pb-20 pt-14 text-center md:pb-28 md:pt-20">
-          <div className="lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-6 lg:text-left">
-          <div>
-          <p className="rise eyebrow inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 normal-case tracking-normal text-ink-soft [--d:0ms]">
+          <div className="flex flex-col lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-6 lg:text-left">
+          <div className="contents lg:block">
+          <p className="rise eyebrow order-1 inline-flex items-center self-center lg:self-auto gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 normal-case tracking-normal text-ink-soft [--d:0ms]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span className="sm:hidden">Websites · POS · Business software</span>
             <span className="hidden sm:inline">Website design · Custom POS · Management software · {SITE.city}</span>
           </p>
-          <h1 className="mx-auto mt-7 max-w-5xl text-[2.7rem] font-semibold leading-[1.02] tracking-tightest sm:text-6xl lg:mx-0 lg:text-[3.6rem] xl:text-[4.25rem]">
+          <h1 className="order-2 mx-auto mt-7 max-w-5xl text-[2.7rem] font-semibold leading-[1.02] tracking-tightest sm:text-6xl lg:mx-0 lg:text-[3.6rem] xl:text-[4.25rem]">
             <span className="rise block [--d:80ms]">Software that runs</span>
             <span className="rise block [--d:130ms]">
               your <RotatingWord words={["business.", "restaurant.", "shop.", "clinic.", "school.", "salon.", "pharmacy."]} />
             </span>
             <span className="rise block text-accent [--d:180ms]">Websites that grow it.</span>
           </h1>
-          <p className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl lg:mx-0 lg:max-w-xl [--d:280ms]">
+          <p className="rise order-4 mx-auto mt-2 max-w-2xl lg:mt-7 text-lg leading-relaxed text-muted md:text-xl lg:mx-0 lg:max-w-xl [--d:280ms]">
             {SITE.name} designs websites and builds custom POS billing and management software for
             restaurants, shops, clinics and schools. Built around how you actually work.
           </p>
-          <div className="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start [--d:380ms]">
+          <div className="rise order-5 mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start [--d:380ms]">
             <Link href="#contact" className="btn-primary px-6 py-3.5">
               Discuss your project <ArrowRight />
             </Link>
@@ -136,7 +137,7 @@ export default function Home() {
               <WhatsApp className="h-4 w-4 text-[#128C4B]" /> Chat on WhatsApp
             </a>
           </div>
-          <ul className="rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted lg:justify-start [--d:460ms]">
+          <ul className="rise order-6 mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted lg:justify-start [--d:460ms]">
             {["Delivered in 1–2 weeks", "Fixed quote before we start", "Support after launch"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-accent" /> {t}
@@ -144,18 +145,18 @@ export default function Home() {
             ))}
           </ul>
           </div>
-          <Hero3D className="-mx-4 mt-4 h-[300px] sm:mx-0 sm:h-[420px] lg:mt-0 lg:h-[520px]" />
+          <Hero3D className="order-3 -mx-4 h-[310px] sm:mx-0 sm:h-[420px] lg:order-none lg:mt-0 lg:h-[520px]" />
           </div>
 
           <div className="rise mx-auto mt-14 max-w-6xl text-left [--d:560ms] md:mt-16">
             <div data-tilt className="relative">
               <HeroShowcase />
               {/* floating activity, desktop only; CSS transform animation stays on the compositor */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
                 {FLOATERS.map((c) => (
                   <span
                     key={c.text}
-                    className={`floater absolute ${c.pos} flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-3.5 py-2 text-[0.8rem] font-medium text-ink shadow-[0_12px_30px_-12px_rgba(17,19,24,0.35)]`}
+                    className={`floater absolute flex ${c.pos} items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-3 py-1.5 text-[0.72rem] sm:px-3.5 sm:py-2 sm:text-[0.8rem] font-medium text-ink shadow-[0_12px_30px_-12px_rgba(17,19,24,0.35)]`}
                     style={{ animationDelay: c.delay }}
                   >
                     <span className={`h-2 w-2 rounded-full ${c.dot}`} />

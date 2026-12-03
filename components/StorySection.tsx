@@ -98,7 +98,7 @@ export default function StorySection() {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const el = root.current!;
         el.dataset.ready = "true";
 
@@ -207,25 +207,25 @@ export default function StorySection() {
         className="pointer-events-none absolute inset-y-0 left-0 z-[5] hidden w-[52%] bg-gradient-to-r from-night from-40% via-night/85 to-transparent md:block"
       />
 
-      <div className="container-site relative grid gap-12 py-20 md:h-screen md:min-h-[44rem] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:py-0">
+      <div className="container-site relative grid gap-12 py-20 group-data-[ready=true]:h-[100svh] group-data-[ready=true]:grid-rows-[auto_minmax(0,1fr)] group-data-[ready=true]:gap-2 group-data-[ready=true]:pb-4 group-data-[ready=true]:pt-12 md:h-screen md:min-h-[44rem] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:py-0 md:group-data-[ready=true]:grid-rows-1 md:group-data-[ready=true]:py-0">
         {/* story copy */}
         <div className="relative z-10">
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/50">How it fits together</p>
-          <h2 id="story-title" className="mt-4 text-3xl font-semibold tracking-tightest md:text-[2.6rem] md:leading-[1.08]">
+          <h2 id="story-title" className="mt-4 text-3xl font-semibold tracking-tightest group-data-[ready=true]:text-[1.6rem] group-data-[ready=true]:leading-tight md:text-[2.6rem] md:leading-[1.08] md:group-data-[ready=true]:text-[2.6rem]">
             One order, from first search to closing report.
           </h2>
 
-          <ol className="story-steps relative mt-10 space-y-14 md:mt-12 md:min-h-[15rem] md:space-y-0">
+          <ol className="story-steps relative mt-10 space-y-14 group-data-[ready=true]:mt-6 group-data-[ready=true]:min-h-[16rem] group-data-[ready=true]:space-y-0 md:mt-12 md:min-h-[15rem] md:space-y-0">
             {STEPS.map((s, i) => (
               <li key={s.panel} data-step className="story-step">
                 <p className="font-mono text-sm text-[#8FB0FF]">0{i + 1}</p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-[1.9rem] md:leading-tight">{s.title}</h3>
-                <p className="mt-3 max-w-md text-lg leading-relaxed text-white/65">{s.text}</p>
-                <Link href={s.href} className="mt-5 inline-flex items-center gap-2 font-medium text-[#8FB0FF] hover:text-white">
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight group-data-[ready=true]:text-xl md:mt-3 md:text-[1.9rem] md:leading-tight md:group-data-[ready=true]:text-[1.9rem]">{s.title}</h3>
+                <p className="mt-3 max-w-md text-lg leading-relaxed text-white/65 group-data-[ready=true]:mt-2 group-data-[ready=true]:text-[0.95rem] md:group-data-[ready=true]:mt-3 md:group-data-[ready=true]:text-lg">{s.text}</p>
+                <Link href={s.href} className="mt-5 inline-flex items-center gap-2 font-medium text-[#8FB0FF] hover:text-white group-data-[ready=true]:mt-3 md:group-data-[ready=true]:mt-5">
                   {s.link} <ArrowRight />
                 </Link>
                 {/* phones and small tablets get the screen inline instead of the 3D stage */}
-                <div data-reveal className="mt-8 md:hidden">
+                <div data-reveal className="mt-8 group-data-[ready=true]:hidden md:hidden">
                   {s.panel === "web" && <BrowserMockup />}
                   {s.panel === "menu" && <MenuMockup />}
                   {s.panel === "pos" && <PosMockup />}
@@ -247,7 +247,7 @@ export default function StorySection() {
             </li>
           </ol>
 
-          <div className="mt-12 hidden items-center gap-4 group-data-[ready=true]:md:flex">
+          <div className="mt-4 hidden items-center gap-4 group-data-[ready=true]:flex md:mt-12">
             <div className="flex gap-1.5">
               {[0, 1, 2, 3, 4].map((i) => (
                 <span key={i} data-dot className="story-dot h-1.5 w-6 rounded-full bg-white/15 transition-colors duration-300" />
@@ -260,8 +260,8 @@ export default function StorySection() {
         </div>
 
         {/* 3D stage */}
-        <div aria-hidden="true" className="relative hidden h-full md:block">
-          <div className="absolute inset-0 origin-center scale-[0.62] lg:scale-[0.78] xl:scale-90 2xl:scale-100">
+        <div aria-hidden="true" className="relative hidden h-full min-h-0 group-data-[ready=true]:block md:block">
+          <div className="absolute inset-0 origin-center scale-[0.5] sm:scale-[0.58] md:scale-[0.62] lg:scale-[0.78] xl:scale-90 2xl:scale-100">
             <div className="absolute inset-0 [perspective:2000px] [perspective-origin:50%_45%]">
               <div
                 data-world

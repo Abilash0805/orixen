@@ -61,7 +61,7 @@ export default function ScrollEffects() {
         });
       });
 
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
           gsap.fromTo(
             el,
@@ -71,7 +71,7 @@ export default function ScrollEffects() {
         });
       });
 
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray<HTMLElement>("[data-tilt]").forEach((el) => {
           gsap.fromTo(
             el,

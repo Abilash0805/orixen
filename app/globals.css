@@ -115,12 +115,10 @@
 }
 
 /* ---- scroll story ---- */
-@media (min-width: 768px) {
-  .story[data-ready="true"] .story-step {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-  }
+.story[data-ready="true"] .story-step {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
 }
 .story-dot.is-active {
   background: #8fb0ff;
